@@ -58,11 +58,21 @@ for key, value in {
 s = st.session_state
 
 UK = {
+    "Supporting publications": "Публікації для перевірки",
+    "Equal counts are possible; the chart reports actual frequencies. Topic assignment scores are not query relevance scores.": "Однакові частоти можливі: графік показує фактичні значення. Оцінка відповідності теми статті не є оцінкою релевантності пошуковому запиту.",
+    "No recurring topics meet the threshold. Try a broader English query or a larger sample.": "Немає повторюваних тем, що відповідають порогу. Спробуй ширший англомовний запит або більшу вибірку.",
+    "mean_assignment_score": "Середня оцінка відповідності теми статті",
+    "share_percent": "Частка, %",
+    "Settings changed. Run analysis again to refresh results.": "Параметри змінено. Запусти аналіз повторно, щоб оновити результати.",
+    "Excluded singletons": "Відкинуто одиничних тем",
+    "Works with qualifying topics": "Статей із відповідними темами",
+    "Requested sample": "Запитана вибірка",
+    "Recurring OpenAlex topics in a relevance-ranked sample; assignment score >= 0.5; at least two works": "Повторювані теми OpenAlex у вибірці за релевантністю; оцінка відповідності теми статті ≥ 0,5; щонайменше дві статті",
     "Workspace": "Робочий простір",
     "Overview": "Огляд",
     "Discover papers": "Пошук публікацій",
     "Trend explorer": "Аналіз трендів",
-    "Candidate topics": "Перспективні теми",
+    "Candidate topics": "Потенційні напрями",
     "Groq copilot": "AI-асистент Groq",
     "Saved library": "Моя бібліотека",
     "RESEARCH INTELLIGENCE / 01": "НАУКОВА АНАЛІТИКА / 01",
@@ -117,9 +127,9 @@ UK = {
     "Line": "Лінійний",
     "Bar": "Стовпчиковий",
     "Current-year counts may be incomplete. Search matches are not a comprehensive literature census.": "Дані поточного року можуть бути неповними. Результати пошуку не охоплюють усю літературу.",
-    "Explore underrepresented concepts": "Дослідження малопоширених концепцій",
+    "Explore underrepresented concepts": "Аналіз повторюваних наукових тем",
     "Low frequency in a sample is a hypothesis generator, not proof of a research gap.": "Низька частота у вибірці допомагає формувати гіпотези, але не доводить наявність наукової прогалини.",
-    "Recent paper sample": "Вибірка останніх публікацій",
+    "Recent paper sample": "Розмір вибірки за релевантністю",
     "Explore concepts": "Дослідити концепції",
     "Sampled works": "Публікацій у вибірці",
     "No qualifying concepts returned by OpenAlex.": "OpenAlex не повернув відповідних концепцій.",
@@ -381,20 +391,43 @@ elif page == "Candidate topics":
     st.info(tr("Low frequency in a sample is a hypothesis generator, not proof of a research gap."))
     sample = st.slider(tr("Recent paper sample"),10,100,50,key="sample_size")
     if st.button(tr("Explore concepts"),type="primary"):
+        s.gaps = None
         run_tool("gaps",find_research_gaps,s.topic,sample)
     if s.gaps:
-        st.caption(s.gaps["topic"] + " · " + tr(s.gaps["method"]))
-        st.metric(tr("Sampled works"),s.gaps["sample_size"])
-        rows = s.gaps["candidate_topics"]
-        if rows:
-            df = pd.DataFrame(rows)
-            fig = px.bar(df,x="paper_count_in_sample",y="concept",labels=labels(),orientation="h",
-                         color="paper_count_in_sample",color_continuous_scale=["#a78bfa","#2dd4bf"])
-            fig.update_layout(coloraxis_showscale=False)
-            st.plotly_chart(chart_style(fig),use_container_width=True)
-            csv_download(rows,"science-radar-concepts.csv","gaps_csv")
+        result = s.gaps
+        if result.get("requested_sample_size") != sample or result["topic"] != s.topic.strip():
+            st.warning(tr("Settings changed. Run analysis again to refresh results."))
+        st.caption(result["topic"] + " · " + tr(result["method"]))
+        a,b,c,d = st.columns(4)
+        a.metric(tr("Requested sample"),result.get("requested_sample_size","—"))
+        b.metric(tr("Sampled works"),result["sample_size"])
+        c.metric(tr("Works with qualifying topics"),result.get("annotated_works","—"))
+        d.metric(tr("Excluded singletons"),result.get("excluded_singletons","—"))
+        rows = result["candidate_topics"]
+        if rows and "share_percent" in rows[0]:
+            df = pd.DataFrame(rows).drop(columns=["examples"])
+            fig = px.bar(df,x="paper_count_in_sample",y="concept",
+                         labels={**labels(),"share_percent":tr("share_percent"),"mean_assignment_score":tr("mean_assignment_score")},
+                         orientation="h",text="share_percent",
+                         hover_data=["share_percent","mean_assignment_score"],
+                         color_discrete_sequence=["#2dd4bf"])
+            fig.update_traces(texttemplate="%{text:.1f}%")
+            fig.update_xaxes(dtick=1,rangemode="tozero")
+            fig.update_yaxes(autorange="reversed")
+            fig = chart_style(fig)
+            fig.update_layout(height=max(350,42*len(rows)+90))
+            st.plotly_chart(fig,use_container_width=True)
+            st.caption(tr("Equal counts are possible; the chart reports actual frequencies. Topic assignment scores are not query relevance scores."))
+            st.dataframe(df.rename(columns={**labels(),"share_percent":tr("share_percent"),"mean_assignment_score":tr("mean_assignment_score")}),hide_index=True,use_container_width=True)
+            csv_download(df.to_dict("records"),"science-radar-concepts.csv","gaps_csv")
+            for row in rows:
+                with st.expander(tr("Supporting publications") + " · " + row["concept"]):
+                    for item in row["examples"]:
+                        st.write(item["title"] or "—")
+                        if item["url"] and item["url"].startswith(("https://","http://")):
+                            st.markdown(item["url"])
         else:
-            st.info(tr("No qualifying concepts returned by OpenAlex."))
+            st.info(tr("No recurring topics meet the threshold. Try a broader English query or a larger sample."))
 
 elif page == "Groq copilot":
     st.subheader(tr("Research copilot"))

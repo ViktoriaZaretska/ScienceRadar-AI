@@ -94,29 +94,64 @@ def analyze_trends(topic: str, start_year: int = 2020, end_year: int = 2026) -> 
 
 
 def find_research_gaps(topic: str, sample_size: int = 50) -> dict[str, Any]:
-    """Heuristic: find less frequent concepts within a finite sample of recent papers.
+    """Explore recurring, strongly assigned topics in relevance-ranked works.
 
-    These are *candidate areas to investigate*, not validated gaps.
+    Frequencies describe the retrieved sample, not global research gaps.
     """
     topic = _topic(topic)
     sample_size = max(10, min(int(sample_size), 100))
     data = _get("works", {
         "search": topic,
         "per-page": sample_size,
-        "sort": "publication_date:desc",
-        "select": "id,display_name,concepts,publication_year",
+        "sort": "relevance_score:desc",
+        "select": "id,display_name,topics,publication_year,doi",
     })
     works = data.get("results", [])
     counts: Counter[str] = Counter()
+    evidence = {}
+    scores = {}
+    names = {}
+    annotated = 0
     for work in works:
-        names = {c.get("display_name") for c in work.get("concepts", []) if c.get("display_name") and (c.get("score") or 0) >= 0.35}
-        counts.update(names)
-    ranked = sorted(counts.items(), key=lambda item: (item[1], item[0].casefold()))
+        per_work = {}
+        for item in work.get("topics") or []:
+            name = item.get("display_name")
+            score = item.get("score") or 0
+            if not name or score < 0.5:
+                continue
+            key = item.get("id") or name
+            if key not in per_work or score > per_work[key][1]:
+                per_work[key] = (name, score)
+        if per_work:
+            annotated += 1
+        for key, (name, score) in per_work.items():
+            names[key] = name
+            counts[key] += 1
+            scores[key] = scores.get(key, 0) + score
+            evidence.setdefault(key, []).append({
+                "title": work.get("display_name"),
+                "url": work.get("doi") or work.get("id"),
+            })
+    n = len(works)
+    # Exclude singletons; show recurring minority topics before dominant ones.
+    eligible = [key for key, count in counts.items() if count >= 2]
+    ranked = sorted(eligible, key=lambda key: (counts[key], -scores[key]/counts[key], names[key].casefold()))
+    def row(key):
+        return {
+            "concept": names[key],
+            "paper_count_in_sample": counts[key],
+            "share_percent": round(100 * counts[key] / n, 1),
+            "mean_assignment_score": round(scores[key] / counts[key], 3),
+            "examples": evidence[key][:3],
+        }
     return {
         "topic": topic,
-        "sample_size": len(works),
-        "candidate_topics": [{"concept": name, "paper_count_in_sample": count} for name, count in ranked[:12]],
-        "method": "low-frequency OpenAlex concepts in a recent limited sample",
+        "requested_sample_size": sample_size,
+        "sample_size": n,
+        "annotated_works": annotated,
+        "excluded_singletons": sum(count == 1 for count in counts.values()),
+        "candidate_topics": [row(key) for key in ranked[:12]],
+        "method": "Recurring OpenAlex topics in a relevance-ranked sample; assignment score >= 0.5; at least two works",
         "warning": "This heuristic does not prove a research gap; review primary sources.",
         "source": "OpenAlex",
     }

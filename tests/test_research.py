@@ -21,13 +21,35 @@ def test_trends_fill_missing_years(monkeypatch):
 
 
 def test_candidate_topics_are_qualified(monkeypatch):
-    monkeypatch.setattr(research, "_get", lambda path, params: {"results": [
-        {"concepts": [{"display_name": "AI", "score": 0.9}, {"display_name": "Education", "score": 0.7}]},
-        {"concepts": [{"display_name": "AI", "score": 0.9}]},
-    ]})
+    ai = {"display_name": "AI", "score": 0.9}
+    edu = {"display_name": "Education", "score": 0.7}
+    noise = {"display_name": "Noise", "score": 0.9}
+    weak = {"display_name": "Weak", "score": 0.2}
+    def fake_get(path, params):
+        assert params["sort"] == "relevance_score:desc"
+        return {"results": [
+            {"topics": [ai, edu, edu, noise, weak]},
+            {"topics": [ai, edu, weak]},
+            {"topics": [ai]},
+            {"topics": []},
+        ]}
+    monkeypatch.setattr(research, "_get", fake_get)
     result = research.find_research_gaps("education science", 10)
-    assert result["candidate_topics"][0]["concept"] == "Education"
+    assert result["requested_sample_size"] == 10
+    assert result["sample_size"] == 4
+    assert result["annotated_works"] == 3
+    assert result["excluded_singletons"] == 1
+    assert [r["concept"] for r in result["candidate_topics"]] == ["Education", "AI"]
+    assert result["candidate_topics"][0]["paper_count_in_sample"] == 2
+    assert result["candidate_topics"][0]["share_percent"] == 50.0
     assert "does not prove" in result["warning"]
+
+
+def test_no_recurring_topics(monkeypatch):
+    monkeypatch.setattr(research, "_get", lambda path, params: {"results": [
+        {"topics": [{"display_name": "Only once", "score": 0.9}]}
+    ]})
+    assert research.find_research_gaps("test topic", 10)["candidate_topics"] == []
 
 
 def test_invalid_topic():
