@@ -57,6 +57,127 @@ for key, value in {
         st.session_state[key] = value
 s = st.session_state
 
+UK = {
+    "Workspace": "Робочий простір",
+    "Overview": "Огляд",
+    "Discover papers": "Пошук публікацій",
+    "Trend explorer": "Аналіз трендів",
+    "Candidate topics": "Перспективні теми",
+    "Groq copilot": "AI-асистент Groq",
+    "Saved library": "Моя бібліотека",
+    "RESEARCH INTELLIGENCE / 01": "НАУКОВА АНАЛІТИКА / 01",
+    "**Research focus**": "**Тема дослідження**",
+    "Shared topic": "Спільна тема",
+    "AI in education": "ШІ в освіті",
+    "Human–AI collaboration": "Взаємодія людини та ШІ",
+    "AI & cybersecurity": "ШІ та кібербезпека",
+    "CONNECTION SETTINGS": "НАЛАШТУВАННЯ ПІДКЛЮЧЕННЯ",
+    "🟢 Groq key configured": "🟢 Ключ Groq налаштовано",
+    "⚪ Groq key not configured": "⚪ Ключ Groq не налаштовано",
+    "🟢 OpenAlex key configured": "🟢 Ключ OpenAlex налаштовано",
+    "⚪ OpenAlex key not configured": "⚪ Ключ OpenAlex не налаштовано",
+    "Key presence is not a connectivity test.": "Наявність ключа не підтверджує з'єднання.",
+    "Saved papers and results stay in this browser session.": "Публікації та результати зберігаються протягом поточного сеансу.",
+    "ACTIVE TOPIC  /  ": "АКТИВНА ТЕМА  /  ",
+    "Research command center": "Центр наукової аналітики",
+    "Last search matches": "Знайдено публікацій",
+    "Saved papers": "Збережені статті",
+    "Candidate concepts": "Перспективні концепції",
+    "AI responses": "Відповіді ШІ",
+    "Metrics reflect the last successful requests, which may concern different topics.": "Показники відображають останні успішні запити, які можуть стосуватися різних тем.",
+    "Papers per scan": "Публікацій за один пошук",
+    "Run research scan": "Запустити наукове сканування",
+    "#### Publication pulse": "#### Динаміка публікацій",
+    "Run a scan to see real publication counts. No demo numbers are displayed.": "Запусти сканування, щоб побачити реальні дані про публікації.",
+    "#### Discovery feed": "#### Стрічка відкриттів",
+    "Your latest discoveries will appear here.": "Тут з'являться твої останні знахідки.",
+    "Recent research activity": "Остання дослідницька активність",
+    "No activity yet. Choose a topic and run a scan.": "Активності ще немає. Обери тему та запусти сканування.",
+    "Discover scientific literature": "Пошук наукової літератури",
+    "Search OpenAlex and build your reading list.": "Шукай в OpenAlex та формуй список літератури.",
+    "Maximum results": "Максимум результатів",
+    "Search papers": "Знайти публікації",
+    "Results for: ": "Результати для: ",
+    "OpenAlex matches": "Результати OpenAlex",
+    "Sort retrieved papers": "Сортування публікацій",
+    "Relevance": "Релевантність",
+    "Newest": "Найновіші",
+    "Most cited": "Найцитованіші",
+    "Only papers with DOI": "Лише публікації з DOI",
+    "No matching papers in this result set.": "У цій вибірці немає відповідних публікацій.",
+    "Explore publication trends": "Дослідження динаміки публікацій",
+    "Publication years": "Роки публікацій",
+    "Optional comparison topic": "Додаткова тема для порівняння",
+    "e.g. Human AI collaboration": "Наприклад, Human AI collaboration",
+    "Analyze trends": "Аналізувати тренди",
+    "Publications in range": "Публікацій за період",
+    "Peak year": "Піковий рік",
+    "Latest year count": "Публікацій за останній рік",
+    "Chart": "Тип графіка",
+    "Line": "Лінійний",
+    "Bar": "Стовпчиковий",
+    "Current-year counts may be incomplete. Search matches are not a comprehensive literature census.": "Дані поточного року можуть бути неповними. Результати пошуку не охоплюють усю літературу.",
+    "Explore underrepresented concepts": "Дослідження малопоширених концепцій",
+    "Low frequency in a sample is a hypothesis generator, not proof of a research gap.": "Низька частота у вибірці допомагає формувати гіпотези, але не доводить наявність наукової прогалини.",
+    "Recent paper sample": "Вибірка останніх публікацій",
+    "Explore concepts": "Дослідити концепції",
+    "Sampled works": "Публікацій у вибірці",
+    "No qualifying concepts returned by OpenAlex.": "OpenAlex не повернув відповідних концепцій.",
+    "low-frequency OpenAlex concepts in a recent limited sample": "Малопоширені концепції OpenAlex в обмеженій вибірці нових публікацій",
+    "Research copilot": "Науковий AI-асистент",
+    "Ask in Ukrainian or English. Each question is processed independently; the session displays previous answers.": "Запитуй українською або англійською. Кожне питання обробляється окремо; попередні відповіді відображаються в історії.",
+    "Add GROQ_API_KEY to your local .env file and restart.": "Додай GROQ_API_KEY до локального файлу .env і перезапусти застосунок.",
+    "Find evidence": "Знайти джерела",
+    "Find five papers with DOI about ": "Знайди п'ять публікацій з DOI на тему: ",
+    "Analyze publication trends since 2020 for ": "Проаналізуй динаміку публікацій з 2020 року на тему: ",
+    "Explore gaps": "Дослідити прогалини",
+    "Suggest candidate research questions about ": "Запропонуй потенційні дослідницькі питання на тему: ",
+    "Your question": "Твоє питання",
+    "Ask Groq": "Запитати Groq",
+    "Groq is analyzing your question…": "Groq аналізує твоє питання…",
+    "Clear conversation": "Очистити розмову",
+    "↓ Export conversation": "↓ Експорт розмови",
+    "Your reading library": "Твоя бібліотека літератури",
+    "Saved in the current session. Export before closing the app.": "Зберігається протягом поточного сеансу. Експортуй перед закриттям.",
+    "Saved publications": "Збережені публікації",
+    "Save papers from Discover papers to build your library.": "Зберігай статті з розділу пошуку, щоб наповнити бібліотеку.",
+    "ScienceRadar AI · OpenAlex metadata · Groq tool calling · Verify sources independently.": "ScienceRadar AI · Метадані OpenAlex · Інструменти Groq · Перевіряй джерела самостійно.",
+    "Check your topic, year range and API configuration.": "Перевір тему, діапазон років і налаштування API.",
+    "Request failed. Check API credentials, network, model availability and rate limits.": "Помилка запиту. Перевір ключі API, мережу, доступність моделі та ліміти.",
+    "Error type: ": "Тип помилки: ",
+    "Scanning scientific data…": "Сканування наукових даних…",
+    "↓ Export CSV": "↓ Експорт CSV",
+    "Unknown year": "Рік невідомий",
+    " citations": " цитувань",
+    "Authors unavailable": "Автори невідомі",
+    "Read source ↗": "Відкрити джерело ↗",
+    "★ Saved": "★ Збережено",
+    "☆ Save": "☆ Зберегти",
+    "SCIENCE RADAR / DISCOVERY WORKSPACE": "SCIENCE RADAR / ПРОСТІР ВІДКРИТТІВ",
+    "Find the signal.": "Знайди сигнал.",
+    "Explore the science.": "Досліджуй науку.",
+    "Discover research, visualize emerging topics and investigate evidence with your AI copilot.": "Знаходь дослідження, візуалізуй нові напрями та аналізуй джерела разом із ШІ.",
+    "year": "Рік",
+    "publications": "Публікації",
+    "topic": "Тема",
+    "concept": "Концепція",
+    "paper_count_in_sample": "Публікацій у вибірці",
+    "action": "Дія",
+    "Papers": "Пошук публікацій",
+    "Trends": "Аналіз трендів",
+    "Gaps": "Перспективні теми",
+    "Comparison_Result": "Порівняння тем",
+    "Groq question": "Запит до Groq"
+}
+
+def tr(value):
+    return UK.get(value, value) if s.get("language", "EN") == "UA" else value
+
+
+def labels():
+    return {key: tr(key) for key in ("year", "publications", "topic", "concept", "paper_count_in_sample")}
+
+
 
 def set_topic(value):
     s.topic = value
@@ -69,15 +190,15 @@ def record(action, topic):
 def safe_error(exc):
     # Avoid exposing API keys embedded in HTTP exception URLs.
     if isinstance(exc, ValueError):
-        st.error("Check your topic, year range and API configuration.")
+        st.error(tr("Check your topic, year range and API configuration."))
     else:
-        st.error("Request failed. Check API credentials, network, model availability and rate limits.")
-    st.caption("Error type: " + type(exc).__name__)
+        st.error(tr("Request failed. Check API credentials, network, model availability and rate limits."))
+    st.caption(tr("Error type: ") + type(exc).__name__)
 
 
 def run_tool(key, fn, *args):
     try:
-        with st.spinner("Scanning scientific data…"):
+        with st.spinner(tr("Scanning scientific data…")):
             result = fn(*args)
         s[key] = result
         record(key.title(), args[0])
@@ -100,7 +221,7 @@ def toggle_paper(p):
 
 
 def csv_download(rows, filename, key):
-    st.download_button("↓ Export CSV", pd.DataFrame(rows).to_csv(index=False).encode("utf-8-sig"),
+    st.download_button(tr("↓ Export CSV"), pd.DataFrame(rows).to_csv(index=False).encode("utf-8-sig"),
                        file_name=filename, mime="text/csv", key=key)
 
 
@@ -118,207 +239,208 @@ def paper_card(p, prefix, index):
         main, actions = st.columns([5, 1])
         with main:
             st.markdown("**" + str(p["title"]).replace("\n", " ") + "**")
-            st.caption(" · ".join([str(p.get("year") or "Unknown year"),
-                str(p.get("citations") or 0) + " citations",
-                ", ".join(p.get("authors") or []) or "Authors unavailable"]))
+            st.caption(" · ".join([str(p.get("year") or tr("Unknown year")),
+                str(p.get("citations") or 0) + tr(" citations"),
+                ", ".join(p.get("authors") or []) or tr("Authors unavailable")]))
             url = p.get("doi") or p.get("url") or p.get("openalex_id")
             if url and url.startswith(("https://", "http://")):
-                st.link_button("Read source ↗", url)
+                st.link_button(tr("Read source ↗"), url)
         with actions:
             saved = paper_id(p) in s.library
-            st.button("★ Saved" if saved else "☆ Save", key=f"{prefix}_{index}",
+            st.button(tr("★ Saved") if saved else tr("☆ Save"), key=f"{prefix}_{index}",
                       on_click=toggle_paper, args=(p,))
 
 
 with st.sidebar:
     st.markdown("### 🛰️ ScienceRadar")
-    st.caption("RESEARCH INTELLIGENCE / 01")
-    page = st.radio("Workspace", ["Overview", "Discover papers", "Trend explorer",
-                                   "Candidate topics", "Groq copilot", "Saved library"])
+    st.caption(tr("RESEARCH INTELLIGENCE / 01"))
+    st.radio("Language / Мова", ["EN", "UA"], format_func=lambda code: "English" if code == "EN" else "Українська", horizontal=True, key="language")
+    page = st.radio(tr("Workspace"), ["Overview", "Discover papers", "Trend explorer",
+                                   "Candidate topics", "Groq copilot", "Saved library"], format_func=tr, key="workspace_page")
     st.divider()
-    st.markdown("**Research focus**")
-    st.text_input("Shared topic", key="topic", label_visibility="collapsed")
-    for label, topic in [("AI in education", DEFAULT),
-                         ("Human–AI collaboration", "Human AI collaboration"),
-                         ("AI & cybersecurity", "Artificial intelligence cybersecurity")]:
+    st.markdown(tr("**Research focus**"))
+    st.text_input(tr("Shared topic"), key="topic", label_visibility="collapsed")
+    for label, topic in [(tr("AI in education"), DEFAULT),
+                         (tr("Human–AI collaboration"), "Human AI collaboration"),
+                         (tr("AI & cybersecurity"), "Artificial intelligence cybersecurity")]:
         st.button(label, key="preset_" + label, on_click=set_topic, args=(topic,), use_container_width=True)
     st.divider()
-    st.caption("CONNECTION SETTINGS")
-    st.write("🟢 Groq key configured" if os.getenv("GROQ_API_KEY") else "⚪ Groq key not configured")
-    st.write("🟢 OpenAlex key configured" if os.getenv("OPENALEX_API_KEY") else "⚪ OpenAlex key not configured")
-    st.caption("Key presence is not a connectivity test.")
-    st.caption("Saved papers and results stay in this browser session.")
+    st.caption(tr("CONNECTION SETTINGS"))
+    st.write(tr("🟢 Groq key configured") if os.getenv("GROQ_API_KEY") else tr("⚪ Groq key not configured"))
+    st.write(tr("🟢 OpenAlex key configured") if os.getenv("OPENALEX_API_KEY") else tr("⚪ OpenAlex key not configured"))
+    st.caption(tr("Key presence is not a connectivity test."))
+    st.caption(tr("Saved papers and results stay in this browser session."))
 
-st.markdown("""
-<div class="hero"><div><div class="eyebrow">SCIENCE RADAR / DISCOVERY WORKSPACE</div>
-<h1>Find the signal.<br>Explore the science.</h1>
-<p>Discover research, visualize emerging topics and investigate evidence with your AI copilot.</p>
+st.markdown(f"""
+<div class="hero"><div><div class="eyebrow">{tr("SCIENCE RADAR / DISCOVERY WORKSPACE")}</div>
+<h1>{tr("Find the signal.")}<br>{tr("Explore the science.")}</h1>
+<p>{tr("Discover research, visualize emerging topics and investigate evidence with your AI copilot.")}</p>
 </div><div class="radar" aria-hidden="true"></div></div>
 """, unsafe_allow_html=True)
-st.caption("ACTIVE TOPIC  /  " + s.topic)
+st.caption(tr("ACTIVE TOPIC  /  ") + s.topic)
 
 if page == "Overview":
-    st.subheader("Research command center")
+    st.subheader(tr("Research command center"))
     a,b,c,d = st.columns(4)
-    a.metric("Last search matches", f"{s.papers['total_matches']:,}" if s.papers else "—")
-    b.metric("Saved papers", len(s.library))
-    c.metric("Candidate concepts", len(s.gaps["candidate_topics"]) if s.gaps else "—")
-    d.metric("AI responses", sum(m["role"] == "assistant" for m in s.history))
-    st.caption("Metrics reflect the last successful requests, which may concern different topics.")
-    limit = st.slider("Papers per scan", 5, 25, 10)
-    if st.button("Run research scan", type="primary"):
+    a.metric(tr("Last search matches"), f"{s.papers['total_matches']:,}" if s.papers else "—")
+    b.metric(tr("Saved papers"), len(s.library))
+    c.metric(tr("Candidate concepts"), len(s.gaps["candidate_topics"]) if s.gaps else "—")
+    d.metric(tr("AI responses"), sum(m["role"] == "assistant" for m in s.history))
+    st.caption(tr("Metrics reflect the last successful requests, which may concern different topics."))
+    limit = st.slider(tr("Papers per scan"), 5, 25, 10, key="scan_limit")
+    if st.button(tr("Run research scan"), type="primary"):
         run_tool("papers", search_papers, s.topic, limit)
         run_tool("trends", analyze_trends, s.topic, YEAR-5, YEAR)
         run_tool("gaps", find_research_gaps, s.topic, 50)
     left,right = st.columns([3,2])
     with left:
         with st.container(border=True):
-            st.markdown("#### Publication pulse")
+            st.markdown(tr("#### Publication pulse"))
             if s.trends:
                 st.caption(s.trends["topic"])
                 df = pd.DataFrame(s.trends["yearly"])
-                fig = px.area(df,x="year",y="publications",markers=True,color_discrete_sequence=["#2dd4bf"])
+                fig = px.area(df,x="year",y="publications",labels=labels(),markers=True,color_discrete_sequence=["#2dd4bf"])
                 st.plotly_chart(chart_style(fig),use_container_width=True)
             else:
-                st.info("Run a scan to see real publication counts. No demo numbers are displayed.")
+                st.info(tr("Run a scan to see real publication counts. No demo numbers are displayed."))
     with right:
         with st.container(border=True):
-            st.markdown("#### Discovery feed")
+            st.markdown(tr("#### Discovery feed"))
             if s.papers and s.papers["papers"]:
                 st.caption(s.papers["topic"])
                 for p in s.papers["papers"][:4]:
                     st.write(p["title"])
-                    st.caption(str(p.get("year") or "—") + " · " + str(p.get("citations") or 0) + " citations")
+                    st.caption(str(p.get("year") or "—") + " · " + str(p.get("citations") or 0) + tr(" citations"))
             else:
-                st.write("Your latest discoveries will appear here.")
-    with st.expander("Recent research activity", expanded=True):
+                st.write(tr("Your latest discoveries will appear here."))
+    with st.expander(tr("Recent research activity"), expanded=True):
         if s.activity:
-            st.dataframe(pd.DataFrame(s.activity),hide_index=True,use_container_width=True)
+            st.dataframe(pd.DataFrame(s.activity).assign(action=lambda df: df.action.map(tr)).rename(columns={"action":tr("action"),"topic":tr("topic")}),hide_index=True,use_container_width=True)
         else:
-            st.caption("No activity yet. Choose a topic and run a scan.")
+            st.caption(tr("No activity yet. Choose a topic and run a scan."))
 
 elif page == "Discover papers":
-    st.subheader("Discover scientific literature")
+    st.subheader(tr("Discover scientific literature"))
     left,right = st.columns([3,1])
     with left:
-        st.write("Search OpenAlex and build your reading list.")
+        st.write(tr("Search OpenAlex and build your reading list."))
     with right:
-        limit = st.slider("Maximum results", 1, 25, 10)
-    if st.button("Search papers", type="primary"):
+        limit = st.slider(tr("Maximum results"), 1, 25, 10, key="search_limit")
+    if st.button(tr("Search papers"), type="primary"):
         run_tool("papers", search_papers, s.topic, limit)
     if s.papers:
-        st.caption("Results for: " + s.papers["topic"])
+        st.caption(tr("Results for: ") + s.papers["topic"])
         rows = s.papers["papers"]
-        st.metric("OpenAlex matches", f"{s.papers['total_matches']:,}")
-        sort = st.selectbox("Sort retrieved papers", ["Relevance", "Newest", "Most cited"])
-        only_doi = st.checkbox("Only papers with DOI")
+        st.metric(tr("OpenAlex matches"), f"{s.papers['total_matches']:,}")
+        sort = st.selectbox(tr("Sort retrieved papers"), ["Relevance", "Newest", "Most cited"], format_func=tr, key="paper_sort")
+        only_doi = st.checkbox(tr("Only papers with DOI"), key="only_doi")
         rows = [p for p in rows if not only_doi or p.get("doi")]
         if sort == "Newest":
             rows.sort(key=lambda p: p.get("year") or 0, reverse=True)
         elif sort == "Most cited":
             rows.sort(key=lambda p: p.get("citations") or 0, reverse=True)
-        st.caption(f"{len(rows)} displayed papers · filters apply to retrieved results")
+        st.caption(f"{len(rows)} " + ("публікацій · фільтри застосовано до отриманої вибірки" if s.language == "UA" else "displayed papers · filters apply to retrieved results"))
         if rows:
             csv_download(rows,"science-radar-papers.csv","papers_csv")
             for i,p in enumerate(rows):
                 paper_card(p,"paper",i)
         else:
-            st.info("No matching papers in this result set.")
+            st.info(tr("No matching papers in this result set."))
 
 elif page == "Trend explorer":
-    st.subheader("Explore publication trends")
-    years = st.slider("Publication years", 1990, YEAR, (YEAR-5,YEAR))
-    comparison = st.text_input("Optional comparison topic", placeholder="e.g. Human AI collaboration")
-    if st.button("Analyze trends", type="primary"):
+    st.subheader(tr("Explore publication trends"))
+    years = st.slider(tr("Publication years"), 1990, YEAR, (YEAR-5,YEAR), key="trend_years")
+    comparison = st.text_input(tr("Optional comparison topic"), placeholder=tr("e.g. Human AI collaboration"), key="compare_topic")
+    if st.button(tr("Analyze trends"), type="primary"):
         if run_tool("trends", analyze_trends, s.topic, *years):
             s.pop("comparison_result",None)
             if comparison.strip():
                 run_tool("comparison_result", analyze_trends, comparison, *years)
     if s.trends:
-        st.caption("Results for: " + s.trends["topic"])
+        st.caption(tr("Results for: ") + s.trends["topic"])
         df = pd.DataFrame(s.trends["yearly"])
         a,b,c = st.columns(3)
-        a.metric("Publications in range", f"{df.publications.sum():,}")
-        b.metric("Peak year", str(df.loc[df.publications.idxmax(),"year"]) if df.publications.max() else "—")
-        c.metric("Latest year count", f"{df.publications.iloc[-1]:,}")
+        a.metric(tr("Publications in range"), f"{df.publications.sum():,}")
+        b.metric(tr("Peak year"), str(df.loc[df.publications.idxmax(),"year"]) if df.publications.max() else "—")
+        c.metric(tr("Latest year count"), f"{df.publications.iloc[-1]:,}")
         df["topic"] = s.trends["topic"]
         if s.get("comparison_result"):
             other = pd.DataFrame(s.comparison_result["yearly"])
             other["topic"] = s.comparison_result["topic"]
             df = pd.concat([df,other],ignore_index=True)
-        mode = st.radio("Chart", ["Line", "Bar"], horizontal=True)
+        mode = st.radio(tr("Chart"), ["Line", "Bar"], horizontal=True, format_func=tr, key="chart_mode")
         colors = ["#2dd4bf","#a78bfa"]
-        fig = (px.line(df,x="year",y="publications",color="topic",markers=True,color_discrete_sequence=colors)
-               if mode == "Line" else px.bar(df,x="year",y="publications",color="topic",barmode="group",color_discrete_sequence=colors))
+        fig = (px.line(df,x="year",y="publications",labels=labels(),color="topic",markers=True,color_discrete_sequence=colors)
+               if mode == "Line" else px.bar(df,x="year",y="publications",labels=labels(),color="topic",barmode="group",color_discrete_sequence=colors))
         st.plotly_chart(chart_style(fig),use_container_width=True)
-        st.caption("Current-year counts may be incomplete. Search matches are not a comprehensive literature census.")
+        st.caption(tr("Current-year counts may be incomplete. Search matches are not a comprehensive literature census."))
         csv_download(df.to_dict("records"),"science-radar-trends.csv","trend_csv")
 
 elif page == "Candidate topics":
-    st.subheader("Explore underrepresented concepts")
-    st.info("Low frequency in a sample is a hypothesis generator, not proof of a research gap.")
-    sample = st.slider("Recent paper sample",10,100,50)
-    if st.button("Explore concepts",type="primary"):
+    st.subheader(tr("Explore underrepresented concepts"))
+    st.info(tr("Low frequency in a sample is a hypothesis generator, not proof of a research gap."))
+    sample = st.slider(tr("Recent paper sample"),10,100,50,key="sample_size")
+    if st.button(tr("Explore concepts"),type="primary"):
         run_tool("gaps",find_research_gaps,s.topic,sample)
     if s.gaps:
-        st.caption(s.gaps["topic"] + " · " + s.gaps["method"])
-        st.metric("Sampled works",s.gaps["sample_size"])
+        st.caption(s.gaps["topic"] + " · " + tr(s.gaps["method"]))
+        st.metric(tr("Sampled works"),s.gaps["sample_size"])
         rows = s.gaps["candidate_topics"]
         if rows:
             df = pd.DataFrame(rows)
-            fig = px.bar(df,x="paper_count_in_sample",y="concept",orientation="h",
+            fig = px.bar(df,x="paper_count_in_sample",y="concept",labels=labels(),orientation="h",
                          color="paper_count_in_sample",color_continuous_scale=["#a78bfa","#2dd4bf"])
             fig.update_layout(coloraxis_showscale=False)
             st.plotly_chart(chart_style(fig),use_container_width=True)
             csv_download(rows,"science-radar-concepts.csv","gaps_csv")
         else:
-            st.info("No qualifying concepts returned by OpenAlex.")
+            st.info(tr("No qualifying concepts returned by OpenAlex."))
 
 elif page == "Groq copilot":
-    st.subheader("Research copilot")
-    st.caption("Ask in Ukrainian or English. Each question is processed independently; the session displays previous answers.")
+    st.subheader(tr("Research copilot"))
+    st.caption(tr("Ask in Ukrainian or English. Each question is processed independently; the session displays previous answers."))
     if not os.getenv("GROQ_API_KEY"):
-        st.warning("Add GROQ_API_KEY to your local .env file and restart.")
+        st.warning(tr("Add GROQ_API_KEY to your local .env file and restart."))
     a,b,c = st.columns(3)
     for col,label,prompt in [
-        (a,"Find evidence","Find five papers with DOI about "),
-        (b,"Analyze trends","Analyze publication trends since 2020 for "),
-        (c,"Explore gaps","Suggest candidate research questions about ")]:
+        (a,tr("Find evidence"),tr("Find five papers with DOI about ")),
+        (b,tr("Analyze trends"),tr("Analyze publication trends since 2020 for ")),
+        (c,tr("Explore gaps"),tr("Suggest candidate research questions about "))]:
         with col:
             st.button(label,on_click=lambda p=prompt: s.update(prompt=p+s.topic),use_container_width=True)
     for m in s.history:
         with st.chat_message(m["role"]):
             st.markdown(m["content"])
     with st.form("copilot_form"):
-        question = st.text_area("Your question",key="prompt")
-        submitted = st.form_submit_button("Ask Groq",type="primary")
+        question = st.text_area(tr("Your question"),key="prompt")
+        submitted = st.form_submit_button(tr("Ask Groq"),type="primary")
     if submitted and question.strip():
         try:
-            with st.spinner("Groq is analyzing your question…"):
-                result = answer(question)
+            with st.spinner(tr("Groq is analyzing your question…")):
+                result = answer(question + ("\nВідповідай українською мовою." if s.language == "UA" else "\nRespond in English."))
             s.history.extend([{"role":"user","content":question},{"role":"assistant","content":result}])
             record("Groq question",s.topic)
             st.rerun()
         except Exception as exc:
             safe_error(exc)
-    if st.button("Clear conversation"):
+    if st.button(tr("Clear conversation")):
         s.history = []
         st.rerun()
     if s.history:
-        st.download_button("↓ Export conversation", "\n\n".join(m["role"]+": "+m["content"] for m in s.history),
+        st.download_button(tr("↓ Export conversation"), "\n\n".join(m["role"]+": "+m["content"] for m in s.history),
                            file_name="science-radar-chat.txt")
 
 else:
-    st.subheader("Your reading library")
-    st.caption("Saved in the current session. Export before closing the app.")
+    st.subheader(tr("Your reading library"))
+    st.caption(tr("Saved in the current session. Export before closing the app."))
     rows = list(s.library.values())
-    st.metric("Saved publications",len(rows))
+    st.metric(tr("Saved publications"),len(rows))
     if rows:
         csv_download(rows,"science-radar-library.csv","library_csv")
         for i,p in enumerate(rows):
             paper_card(p,"library",i)
     else:
-        st.info("Save papers from Discover papers to build your library.")
+        st.info(tr("Save papers from Discover papers to build your library."))
 
 st.divider()
-st.caption("ScienceRadar AI · OpenAlex metadata · Groq tool calling · Verify sources independently.")
+st.caption(tr("ScienceRadar AI · OpenAlex metadata · Groq tool calling · Verify sources independently."))
